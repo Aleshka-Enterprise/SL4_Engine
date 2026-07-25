@@ -1,7 +1,7 @@
 import pygame
 from game.core.components.base.base_system import BaseSystem
 from game.core.components.gameplay.event import EventsSystem
-from game.core.components.phisics.collision import CollisionSystem
+from game.core.components.phisics.phisic_system import PhisicSystem
 from game.core.components.render.debug_render import DebugRender
 from game.core.components.render.render_types import RenderComand, RenderType
 from game.core.storage import storage
@@ -61,7 +61,7 @@ class RenderSystem(BaseSystem):
             storage.render_objects_list = new_render_objects_list
             cls.invalidate_cache()
 
-            CollisionSystem.update_visible_objects(storage.render_objects_list)
+            PhisicSystem.update_visible_objects(storage.render_objects_list)
 
     @classmethod
     def render(cls, camera) -> None:

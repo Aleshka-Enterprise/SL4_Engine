@@ -1,4 +1,4 @@
-from game.core.components.phisics.collision import CollisionMixin
+from game.core.components.phisics.collision.collision_mixin import CollisionMixin
 from game.models.envirements.envirement import Envirement
 
 

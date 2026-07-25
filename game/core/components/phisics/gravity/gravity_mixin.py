@@ -1,5 +1,5 @@
 from game.core.components.base.base_mixin import BaseMixin
-from game.core.components.phisics.gravity.gravity_system import GravitySystem
+from game.core.components.phisics.phisic_system import PhisicSystem
 
 
 class GravityMixin(BaseMixin):
@@ -9,9 +9,10 @@ class GravityMixin(BaseMixin):
         self._vel_y = vel_y
         self._gravity = gravity
         self.is_on_ground = False
+        self.has_gravity = True
 
         if self.auto_register:
-            GravitySystem.register(self)
+            PhisicSystem.register(self)
 
     @property
     def vel_y(self):
@@ -34,5 +35,5 @@ class GravityMixin(BaseMixin):
         pass
 
     def destroy(self) -> None:
-        GravitySystem.destroy(self)
+        PhisicSystem.destroy(self)
         return super().destroy()

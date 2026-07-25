@@ -11,7 +11,7 @@
         "color": "#FF0000",
         "speed": 600,
         "hp": 350,
-        "gravity": 2500,
+        "gravity": 1800,
         "jump_force": -900,
         "direction": "left",
         "boost": 300,
@@ -26,7 +26,7 @@
               "width": 25,
               "height": 5,
               "color": "#000000",
-              "cooling_down": 0.16,
+              "cooling_down": 0.5,
               "maximum_number_of_bullets": 10,
               "shoot_list": [],
               "entity": {

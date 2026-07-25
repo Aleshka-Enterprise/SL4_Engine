@@ -1,6 +1,6 @@
 from game.core.components.base.base_mixin import BaseMixin
-from game.core.components.phisics.collision.collision_system import CollisionSystem
 from game.core.components.phisics.collision.collision_types import CollisionResponseTypes
+from game.core.components.phisics.phisic_system import PhisicSystem
 
 
 class CollisionMixin(BaseMixin):
@@ -18,8 +18,9 @@ class CollisionMixin(BaseMixin):
         self.used_colision = used_colision
         self.collision_response = collision_response
         self.collision_ignore_list = collision_ignore_list or []
+        self.has_collision = True
 
-        CollisionSystem.register(self)
+        PhisicSystem.register(self)
 
     @property
     def used_colision(self):
@@ -33,10 +34,10 @@ class CollisionMixin(BaseMixin):
         """Проверка столкновения"""
         if ignore_list is None:
             ignore_list = []
-        return CollisionSystem.check_collision(rect, ignore_list)
+        return PhisicSystem.check_collision(rect, ignore_list)
 
     def destroy(self) -> None:
-        CollisionSystem.destroy(self)
+        PhisicSystem.destroy(self)
         return super().destroy()
 
     def on_collision(self, obj: "CollisionMixin") -> None:
