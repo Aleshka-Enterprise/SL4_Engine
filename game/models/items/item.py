@@ -1,5 +1,5 @@
-from game.core.components.render import RenderMixin
 from game.core.storage import storage
+from game.core.components.render import RenderMixin
 
 
 class Item(RenderMixin):

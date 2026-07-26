@@ -18,7 +18,6 @@ class Shotgun(Weapon):
                     direction=self.direction,
                     height=3,
                     width=5,
-                    owner_weapon=self,
                     damage=self.damage,
                     initializer=self.entity,
                 )

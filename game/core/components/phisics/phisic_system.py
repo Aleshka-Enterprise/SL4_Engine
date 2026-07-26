@@ -12,8 +12,8 @@ if TYPE_CHECKING:
 
 class PhisicSystem(BaseSystem):
     _visible_gravity_objects: List[GravityMixin] = []
-    _visible_collision_objects = []
-    _visible_object_list = []
+    _visible_collision_objects: List[CollisionMixin] = []
+    _visible_object_list: List[GravityMixin | GravityMixin] = []
 
     @classmethod
     def update_visible_objects(cls, visible_objects) -> None:
@@ -119,6 +119,6 @@ class PhisicSystem(BaseSystem):
     @classmethod
     def update(cls, dt: float = 1.0) -> None:
         res = super().update(dt)
-        cls.apply_gravity(dt)
         cls.apply_collision(dt)
+        cls.apply_gravity(dt)
         return res

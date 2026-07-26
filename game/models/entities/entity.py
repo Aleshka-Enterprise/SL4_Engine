@@ -1,10 +1,14 @@
+from typing import TYPE_CHECKING
+
 from game.core.components.audio import AudioMixin
 from game.core.components.gameplay.health import HealthMixin
 from game.core.components.phisics.collision.collision_mixin import CollisionMixin
 from game.core.components.phisics.collision.collision_types import CollisionResponseTypes
 from game.core.components.phisics.gravity import GravityMixin
 from game.core.components.render import AnimationMixin
-from game.models.items.weapons.weapon import Weapon
+
+if TYPE_CHECKING:
+    from game.models.items.weapons.weapon import Weapon
 
 
 class Entity(
@@ -18,13 +22,12 @@ class Entity(
 
     def __init__(self, weapon: Weapon = None, fraction: str = None, z_index: int = 4, **kwargs):
         super().__init__(**kwargs)
-
+        self.collision_response = CollisionResponseTypes.PUSH
         self._init_audio_mixin()
 
         self.is_enemy = False
-        self.weapon = weapon
-        self.fraction = fraction
-        self.collision_response = CollisionResponseTypes.PUSH
+        self.weapon: Weapon = weapon
+        self.fraction: str = fraction
 
         if self.weapon:
             self.weapon.entity = self
@@ -33,20 +36,11 @@ class Entity(
 
     def on_died(self) -> None:
         """Срабатывает при смерти сущности"""
-        res = super().on_died()
         if self.weapon:
             self.weapon.destroy()
         self.destroy()
+        return super().on_died()
 
-        return res
-
-    def take_item(self, dt=None) -> None:
-        item = super().take_item(ignore=[self.weapon])
-        if item and item.item_type == "weapon" and not item.entity:
-            if self.weapon:
-                self.weapon.entity = None
-            self.weapon = item
-            self.weapon.entity = self
 
     def drop_weapon(self, dt=None):
         if self.weapon:

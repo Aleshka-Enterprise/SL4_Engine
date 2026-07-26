@@ -48,9 +48,10 @@ class Enemy(Entity, ParticleMixin, TimerMixin, MoveMixin):
         return super().on_died()
 
     def take_damage(self, damage):
-        res = super().take_damage(damage)
-        self.target_is_detecte = True
-        return res
+        if not self.target_is_detecte:
+            # Добавляем реакцию на обнаружение цели
+            self.add_timer(lambda: setattr(self, "target_is_detecte", True), 0.1)
+        return super().take_damage(damage)
 
     def can_move(self, new_x, new_y):
         res = super().can_move(new_x, new_y)

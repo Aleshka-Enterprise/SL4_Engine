@@ -7,7 +7,7 @@ class Timer:
         time: int,
         callback: Function,
         loop: bool = False,
-        is_active: bool = True,
+        persistent: bool = False,
         **kwargs,
     ):
         super().__init__(**kwargs)
@@ -16,8 +16,9 @@ class Timer:
         self.base_time = time
         self.callback = callback
         self.loop = loop
+        self.__persistent = persistent
         self.__is_frozen = False
-        self.__is_active = is_active
+        self.__is_active = True
 
     @property
     def is_active(self):
@@ -26,6 +27,10 @@ class Timer:
     @property
     def is_frozen(self):
         return self.__is_frozen
+
+    @property
+    def persistent(self):
+        return self.__persistent
 
     def update(self, dt=1.0) -> bool:
         """Обновление таймера. Возвращает bool - жив ли таймер"""

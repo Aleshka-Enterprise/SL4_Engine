@@ -1,4 +1,5 @@
-from typing import Literal
+from random import randint
+from typing import TYPE_CHECKING, Literal, Tuple
 
 from game.core.components.audio import AudioMixin
 from game.core.components.phisics.collision.collision_mixin import CollisionMixin
@@ -8,15 +9,17 @@ from game.core.components.utils.timer import TimerMixin
 from game.core.storage import storage
 from game.models.items.item import Item
 
+if TYPE_CHECKING:
+    from game.models.entities.entity import Entity
+
 
 class Weapon(Item, AudioMixin, CollisionMixin, TimerMixin, GravityMixin):
     def __init__(
         self,
         offset_x: int,
         offset_y: int,
-        entity=None,
+        entity: Entity | None = None,
         cooling_down: int = 0.5,
-        maximum_number_of_bullets: int = 10,
         delete_after_death: bool = False,
         gravity: float = 1000,
         damage: float = 1,
@@ -31,7 +34,6 @@ class Weapon(Item, AudioMixin, CollisionMixin, TimerMixin, GravityMixin):
         self.offset_x = offset_x
         self.offset_y = offset_y
         self.cooling_down = cooling_down
-        self.maximum_number_of_bullets = maximum_number_of_bullets
         self.delete_after_death = delete_after_death
         self.vel_y = 0
         self.gravity = gravity
@@ -51,7 +53,7 @@ class Weapon(Item, AudioMixin, CollisionMixin, TimerMixin, GravityMixin):
 
     @property
     def direction(self):
-        if self.entity:
+        if self.entity and hasattr(self.entity, "direction"):
             return self.entity.direction
         return self._direction
 
@@ -68,21 +70,18 @@ class Weapon(Item, AudioMixin, CollisionMixin, TimerMixin, GravityMixin):
         self.weapon_is_ready = value
 
     def can_atack(self) -> bool:
-        if self.weapon_is_ready:
+        return self.weapon_is_ready
+
+    def attack(self) -> None:
+        if self.can_atack():
             self.play_sound("shoot")
             self.add_timer(
                 lambda: self.chenge_weapon_status(True), seconds=self.cooling_down, loop=False
             )
             self.chenge_weapon_status(False)
-            return True
-
-        return False
-
-    def attack(self) -> None:
-        pass
 
     def update_before_render(self, dt):
-        if self.entity:
+        if self.entity and hasattr(self.entity, "direction"):
             direction = self.entity.direction
             self.y = self.entity.y + self.offset_y
             self.x = self.entity.x + self.offset_x

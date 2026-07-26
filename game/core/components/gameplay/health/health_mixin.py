@@ -22,12 +22,11 @@ class HealthMixin(BaseMixin):
 
     @hp.setter
     def hp(self, value):
-        self._hp = min(value, self.max_hp)
-
-        if self.hp <= 0:
-            if self.invulnerable:
-                self._hp = 1
-            else:
+        if self.invulnerable:
+            self._hp = self.max_hp
+        else:
+            self._hp = min(value, self.max_hp)
+            if self.hp <= 0:
                 self.died()
 
     @property

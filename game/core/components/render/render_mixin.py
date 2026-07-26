@@ -1,4 +1,4 @@
-from typing import Literal, Tuple
+from typing import List, Literal, Tuple
 
 from game.core.components.base.base_mixin import BaseMixin
 from game.core.components.render.render_system import RenderSystem
@@ -192,7 +192,7 @@ class RenderMixin(BaseMixin):
         self._render_rect_dirty = True
         self.invalidate_scaled_cache()
 
-    def prepare_to_render(self, camera):
+    def prepare_to_render(self, camera) -> List[RenderComand]:
         """Подготовка данных к рендерингу"""
         if self.position == "window":
             screen_pos = (self.x, self.y)

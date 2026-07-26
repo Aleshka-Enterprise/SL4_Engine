@@ -165,7 +165,6 @@ def load_level(filename: str):
 
     # Очищаем текущее состояние
     storage.grounds.clear()
-    storage.items.clear()
 
     create_objects_from_json(level_data)
 

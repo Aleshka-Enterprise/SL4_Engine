@@ -1,4 +1,4 @@
-from typing import Literal
+from typing import TYPE_CHECKING, Literal, Optional
 
 from game.core.components.phisics.collision.collision_mixin import CollisionMixin
 from game.core.components.phisics.collision.collision_types import CollisionResponseTypes
@@ -13,7 +13,6 @@ class Shoot(RenderMixin, GravityMixin, ParticleMixin, MoveMixin, CollisionMixin)
     def __init__(
         self,
         direction: Literal["left", "right"],
-        owner_weapon=None,
         initializer=None,
         damage: int = 0,
         speed: int = 1800,
@@ -24,11 +23,10 @@ class Shoot(RenderMixin, GravityMixin, ParticleMixin, MoveMixin, CollisionMixin)
         super().__init__(**kwargs)
 
         self.direction = direction
-        self.owner_weapon = owner_weapon
         self.damage = damage
         self.speed = speed
         self.initializer = initializer
-        self._hit_entity = None
+        self._hit_entity: Optional[Entity] = None
         self.gravity = 0
         self.vel_y = 0
         self.destroy_on_render_exit = True
@@ -50,7 +48,7 @@ class Shoot(RenderMixin, GravityMixin, ParticleMixin, MoveMixin, CollisionMixin)
         if target == "entity":
             self.add_blood_particles(self.x, self.y, intensity=13)
 
-    def damage_entity(self, entity) -> None:
+    def damage_entity(self, entity: Entity) -> None:
         entity.take_damage(self.damage)
         self.render_particle("entity")
         self.hit_entity = entity

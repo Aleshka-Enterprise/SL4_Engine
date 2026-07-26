@@ -8,7 +8,6 @@ class PoisonGun(Weapon):
     def __init__(self, experation_time=1000, **kwargs):
         super().__init__(**kwargs)
         self.experation_time = experation_time
-        self.no_ready_color = "#00c800"
 
     def attack(self) -> bool:
         if self.can_atack():
@@ -18,7 +17,6 @@ class PoisonGun(Weapon):
                 direction=self.direction,
                 height=2,
                 width=40,
-                owner_weapon=self,
                 damage=self.damage,
                 initializer=self.entity,
                 experation_time=3,

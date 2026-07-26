@@ -84,7 +84,8 @@ class AnimationMixin(RenderMixin):
         self._timer = timer or state_config.get("timer")
         self._playing = True
 
-    def stop(self):
+    def stop(self) -> None:
+        """Остановить анимацию"""
         self._playing = False
 
     def get_current_frame(self) -> Optional[pygame.Surface]:

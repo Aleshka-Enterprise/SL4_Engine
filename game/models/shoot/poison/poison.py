@@ -1,41 +1,41 @@
-from typing import Optional
+from typing import TYPE_CHECKING, Optional
 
 from game.core.components.render.particle import ParticleMixin
 from game.core.components.utils.timer import TimerMixin
+from game.core.components.utils.timer.timer import Timer
 from game.models.shoot.shoot import Shoot
 
+if TYPE_CHECKING:
+    from game.models.entities.entity import Entity
 
 class Poison(Shoot, ParticleMixin, TimerMixin):
     def __init__(self, experation_time, **kwargs):
         super().__init__(**kwargs)
         self._experation_time: Optional[int] = experation_time
         self.entity_old_color: Optional[str] = None
-        self.poison_entity_timer: Optional[int] = None
+        self.poison_entity_timer: Optional[Timer] = None
 
-        self.particle_timer = self.add_timer(self.render_poison_particles, seconds=0, loop=True)
+        self.particle_timer: Timer = self.add_timer(self.render_poison_particles, seconds=0, loop=True)
 
-    def render_poison_particles(self):
+    def render_poison_particles(self) -> None:
         self.add_explosion_particles(self.x, self.y, self.color, 5)
-
-    def destroy(self):
-        self.particle_timer.delete_timer()
-        return super().destroy()
 
     @property
     def experation_time(self):
         return self._experation_time
 
-    def _on_bullet_hit(self, value):
+    def _on_bullet_hit(self, value: Entity) -> None:
         """Вызывается при попадании пули"""
         self.add_explosion_particles(value.x, value.y, self.color, 5)
         self.hit_entity.take_damage(self.damage)
 
-        if self.hit_entity and self.hit_entity.hp <= 0 and hasattr(self, "poison_entity_timer"):
+        if not self.hit_entity or (self.hit_entity and self.hit_entity.hp <= 0 and self.poison_entity_timer):
             self.poison_entity_timer.delete_timer()
+            self.poison_entity_timer = None
 
     @Shoot.hit_entity.setter
-    def hit_entity(self, value):
-        if value:
+    def hit_entity(self, value: Entity):
+        if value != self._hit_entity:
             self.entity_old_color = value.color
             self._hit_entity = value
             value.color = "#004600"
@@ -43,9 +43,10 @@ class Poison(Shoot, ParticleMixin, TimerMixin):
                 lambda: self._on_bullet_hit(value),
                 seconds=0,
                 loop=True,
+                persistent=True
             )
             self.add_timer(
-                [lambda: self.poison_entity_timer.delete_timer(), lambda: self.destroy()],
+                lambda: [self.poison_entity_timer.delete_timer(), self.destroy()],
                 seconds=self.experation_time,
                 loop=False,
             )

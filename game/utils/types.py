@@ -24,7 +24,7 @@ class ObservableList:
     def extend(self, items):
         self._items.extend(items)
         if self.on_change:
-            self.on_change("extens", items)
+            self.on_change("extend", items)
 
     def clear(self):
         self._items.clear()
