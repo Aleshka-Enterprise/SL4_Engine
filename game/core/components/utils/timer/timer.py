@@ -52,7 +52,7 @@ class Timer:
     def delete_timer(self):
         self.__is_active = False
 
-    def freez_timer(self):
+    def freeze_timer(self):
         self.__is_frozen = True
 
     def continue_timer(self):

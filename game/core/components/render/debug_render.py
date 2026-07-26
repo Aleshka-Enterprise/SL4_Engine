@@ -1,7 +1,7 @@
 import pygame
 from game.core.components.gameplay.event.event_mixin import EventMixin
-from game.core.components.phisics.collision.collision_types import CollisionResponseTypes
-from game.core.components.phisics.phisic_system import PhisicSystem
+from game.core.components.physics.collision.collision_types import CollisionResponseTypes
+from game.core.components.physics.physic_system import PhysicSystem
 from game.core.storage import storage
 from game.settings import FPS, KEYS
 from game.utils.types import Event, EventState
@@ -108,7 +108,7 @@ class DebugRender(EventMixin):
 
     def render_collision_rects(self):
         """Отображает рамки коллизий всех объектов (или выбранных) для отладки"""
-        visible_collision_object_list = PhisicSystem._visible_collision_objects
+        visible_collision_object_list = PhysicSystem._visible_collision_objects
         for obj in visible_collision_object_list:
             position = storage.camera.apply((obj.x, obj.y))
             color = self.COLLISION_COLORS.get(obj.collision_response, "#000000")

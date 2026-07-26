@@ -4,9 +4,9 @@ from pygame import Rect
 
 
 class InteractiveMixin(BaseMixin):
-    def __init__(self, intractive_width: int = 100, interactive_height: int = 100, **kwargs):
+    def __init__(self, interactive_width: int = 100, interactive_height: int = 100, **kwargs):
         super().__init__(**kwargs)
-        self.__interactive_width = intractive_width
+        self.__interactive_width = interactive_width
         self.__interactive_height = interactive_height
 
     @property

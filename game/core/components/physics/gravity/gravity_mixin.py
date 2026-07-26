@@ -1,5 +1,5 @@
 from game.core.components.base.base_mixin import BaseMixin
-from game.core.components.phisics.phisic_system import PhisicSystem
+from game.core.components.physics.physic_system import PhysicSystem
 
 
 class GravityMixin(BaseMixin):
@@ -12,7 +12,7 @@ class GravityMixin(BaseMixin):
         self.has_gravity = True
 
         if self.auto_register:
-            PhisicSystem.register(self)
+            PhysicSystem.register(self)
 
     @property
     def vel_y(self):
@@ -30,10 +30,10 @@ class GravityMixin(BaseMixin):
     def gravity(self, value):
         self._gravity = value
 
-    def on_lend(self, platform: BaseMixin) -> None:
+    def on_land(self, platform: BaseMixin) -> None:
         """Слушатель события: объект приземлился"""
         pass
 
     def destroy(self) -> None:
-        PhisicSystem.destroy(self)
+        PhysicSystem.destroy(self)
         return super().destroy()

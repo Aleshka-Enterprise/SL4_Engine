@@ -53,7 +53,7 @@ class MoveMixin(BaseMixin):
         speed: float = 0.0,
         direction: Union[Direction, CompassDirection, str] = "left",
         boost: float = 300.0,
-        move_freez: bool = False,
+        move_freeze: bool = False,
         move_mode: MoveModeType = MoveModeType.HORIZONTAL,
         **kwargs,
     ):
@@ -65,7 +65,7 @@ class MoveMixin(BaseMixin):
         self.speed = speed
         self._base_speed = speed
         self.boost = boost
-        self.move_freez = move_freez
+        self.move_freeze = move_freeze
         self.move_mode = move_mode
         self._is_running = False
         self.last_x = self.x
@@ -153,7 +153,7 @@ class MoveMixin(BaseMixin):
     def move(
         self, direction: Optional[str] = None, dt: Optional[float] = None
     ) -> Tuple[float, float]:
-        if self.move_freez:
+        if self.move_freeze:
             return (self.x, self.y)
 
         self.last_x = self.x

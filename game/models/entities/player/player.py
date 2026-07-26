@@ -2,8 +2,8 @@ from typing import Literal, Tuple
 
 from game.core.components.gameplay.event import EventMixin
 from game.core.components.gameplay.interactive.interactive_mixin import InteractiveMixin
-from game.core.components.phisics.jump import JumpMixin
-from game.core.components.phisics.move.move_mixin import MoveMixin
+from game.core.components.physics.jump import JumpMixin
+from game.core.components.physics.move.move_mixin import MoveMixin
 from game.core.components.utils.timer.timer_mixin import TimerMixin
 from game.core.storage import storage
 from game.models.entities.entity import Entity

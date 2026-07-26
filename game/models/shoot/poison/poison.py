@@ -9,9 +9,9 @@ if TYPE_CHECKING:
     from game.models.entities.entity import Entity
 
 class Poison(Shoot, ParticleMixin, TimerMixin):
-    def __init__(self, experation_time, **kwargs):
+    def __init__(self, expiration_time, **kwargs):
         super().__init__(**kwargs)
-        self._experation_time: Optional[int] = experation_time
+        self._expiration_time: Optional[int] = expiration_time
         self.entity_old_color: Optional[str] = None
         self.poison_entity_timer: Optional[Timer] = None
 
@@ -21,8 +21,8 @@ class Poison(Shoot, ParticleMixin, TimerMixin):
         self.add_explosion_particles(self.x, self.y, self.color, 5)
 
     @property
-    def experation_time(self):
-        return self._experation_time
+    def expiration_time(self):
+        return self._expiration_time
 
     def _on_bullet_hit(self, value: Entity) -> None:
         """Вызывается при попадании пули"""
@@ -47,7 +47,7 @@ class Poison(Shoot, ParticleMixin, TimerMixin):
             )
             self.add_timer(
                 lambda: [self.poison_entity_timer.delete_timer(), self.destroy()],
-                seconds=self.experation_time,
+                seconds=self.expiration_time,
                 loop=False,
             )
             self.particle_timer.delete_timer()

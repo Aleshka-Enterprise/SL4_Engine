@@ -1,4 +1,4 @@
-from game.core.components.phisics.move.move_mixin import MoveMixin
+from game.core.components.physics.move.move_mixin import MoveMixin
 from game.core.components.render.particle import ParticleMixin
 from game.core.components.utils.timer import TimerMixin
 from game.core.storage import storage
@@ -19,18 +19,18 @@ class Enemy(Entity, ParticleMixin, TimerMixin, MoveMixin):
         self.is_enemy = True
         self.target = target or storage.player
         self.melee_damage = melee_damage
-        self.target_is_detecte = False
+        self.target_is_detected = False
         self.patrol_distance = patrol_distance
         self.patrol_points = [self.x - patrol_distance, self.x + patrol_distance]
         self.viewing_radius = viewing_radius
 
     @property
-    def target_is_detecte(self):
-        return self._target_is_detecte
+    def target_is_detected(self):
+        return self._target_is_detected
 
-    @target_is_detecte.setter
-    def target_is_detecte(self, value):
-        if value and self.weapon and self._target_is_detecte != value:
+    @target_is_detected.setter
+    def target_is_detected(self, value):
+        if value and self.weapon and self._target_is_detected != value:
             self.attack_timer = self.add_timer(
                 self.weapon.attack,
                 loop=True,
@@ -40,7 +40,7 @@ class Enemy(Entity, ParticleMixin, TimerMixin, MoveMixin):
         elif not value and self.attack_timer:
             self.attack_timer.delete_timer()
 
-        self._target_is_detecte = value
+        self._target_is_detected = value
 
     def on_died(self):
         if self.attack_timer:
@@ -48,9 +48,9 @@ class Enemy(Entity, ParticleMixin, TimerMixin, MoveMixin):
         return super().on_died()
 
     def take_damage(self, damage):
-        if not self.target_is_detecte:
+        if not self.target_is_detected:
             # Добавляем реакцию на обнаружение цели
-            self.add_timer(lambda: setattr(self, "target_is_detecte", True), 0.1)
+            self.add_timer(lambda: setattr(self, "target_is_detected", True), 0.1)
         return super().take_damage(damage)
 
     def can_move(self, new_x, new_y):
@@ -82,12 +82,12 @@ class Enemy(Entity, ParticleMixin, TimerMixin, MoveMixin):
             and abs(self.target.x - self.x) < self.viewing_radius
             and self.can_see_target()
         ):
-            self.target_is_detecte = True
+            self.target_is_detected = True
 
     def update_before_render(self, dt):
-        if not self.target_is_detecte or not self.target:
+        if not self.target_is_detected or not self.target:
             self.patrol(dt)
-        if self.target_is_detecte:
+        if self.target_is_detected:
             self.move("left" if self.x > self.target.x else "right", dt)
             if self.target.y < self.y and hasattr(self, "is_jumping"):
                 self.jump()

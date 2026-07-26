@@ -1,4 +1,4 @@
-from game.core.components.phisics.jump import JumpMixin
+from game.core.components.physics.jump import JumpMixin
 from game.models.entities.enemy.enemy import Enemy
 
 

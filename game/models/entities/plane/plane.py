@@ -1,6 +1,6 @@
 from game.core.components.gameplay.event import EventMixin
-from game.core.components.phisics.collision.collision_types import CollisionResponseTypes
-from game.core.components.phisics.jump import JumpMixin
+from game.core.components.physics.collision.collision_types import CollisionResponseTypes
+from game.core.components.physics.jump import JumpMixin
 from game.models.entities.entity import Entity
 from game.settings import KEYS
 from game.utils.types import Event, EventState
@@ -17,7 +17,7 @@ class Plane(Entity, JumpMixin, EventMixin):
         self.on_died = on_died
         self.collision_response = CollisionResponseTypes.IGNORE
 
-        self.play_animation("jump", mode="freez")
+        self.play_animation("jump", mode="freeze")
 
         self.event_listener = [
             Event(KEYS.JUMP, EventState.KEY_DOWN, lambda dt: self.jump()),
@@ -31,7 +31,7 @@ class Plane(Entity, JumpMixin, EventMixin):
     def is_alive(self, value):
         if not value and value != self._is_alive:
             self.play_sound("died")
-            self.play_animation("destroed", mode="freez")
+            self.play_animation("destroed", mode="freeze")
             self.on_died()
         self._is_alive = value
 

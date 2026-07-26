@@ -1,5 +1,5 @@
 from game.core.components.gameplay.event import EventsSystem
-from game.core.components.phisics.phisic_system import PhisicSystem
+from game.core.components.physics.physic_system import PhysicSystem
 from game.core.components.render import RenderSystem
 from game.core.components.utils.timer import TimerSystem
 
@@ -7,7 +7,7 @@ from game.core.components.utils.timer import TimerSystem
 class SystemManager:
     SYSTEMS_LIST = (
         EventsSystem,
-        PhisicSystem,
+        PhysicSystem,
         TimerSystem,
         RenderSystem,
     )

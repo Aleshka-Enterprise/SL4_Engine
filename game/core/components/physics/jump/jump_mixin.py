@@ -1,4 +1,4 @@
-from game.core.components.phisics.gravity.gravity_mixin import GravityMixin
+from game.core.components.physics.gravity.gravity_mixin import GravityMixin
 
 
 class JumpMixin(GravityMixin):

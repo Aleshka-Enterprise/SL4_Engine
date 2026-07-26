@@ -1,7 +1,7 @@
 import random
 
-from game.core.components.phisics.collision.collision_mixin import CollisionMixin
-from game.core.components.phisics.move.move_mixin import MoveMixin
+from game.core.components.physics.collision.collision_mixin import CollisionMixin
+from game.core.components.physics.move.move_mixin import MoveMixin
 from game.models.envirements.envirement import Envirement
 
 
@@ -14,7 +14,7 @@ class Building(Envirement, MoveMixin, CollisionMixin):
         self.transparent = transparent
         self.is_passed = False
 
-        self.play_animation("type_1", mode="freez")
+        self.play_animation("type_1", mode="freeze")
 
         if self._frames:
             self.current_frame_index = random.randint(0, len(self._frames) - 1)
@@ -26,7 +26,7 @@ class Building(Envirement, MoveMixin, CollisionMixin):
         if self.is_movement_enabled:
             self.move(self.direction, dt)
         else:
-            self.used_colision = False
+            self.used_collision = False
         return super().update_before_render(dt)
 
     def on_passed(self):

@@ -99,7 +99,7 @@
           "example": false,
           "is_object": false
         },
-        "used_colision": {
+        "used_collision": {
           "type": "bool",
           "example": true,
           "is_object": false
@@ -461,7 +461,7 @@
           "example": 0,
           "is_object": false
         },
-        "used_colision": {
+        "used_collision": {
           "type": "bool",
           "example": true,
           "is_object": false
@@ -818,7 +818,7 @@
           "example": 0,
           "is_object": false
         },
-        "used_colision": {
+        "used_collision": {
           "type": "bool",
           "example": true,
           "is_object": false
@@ -1033,7 +1033,7 @@
           "example": 10,
           "is_object": false
         },
-        "target_is_detecte": {
+        "target_is_detected": {
           "type": "bool",
           "example": false,
           "is_object": false
@@ -1126,7 +1126,7 @@
           "example": true,
           "is_object": false
         },
-        "used_colision": {
+        "used_collision": {
           "type": "bool",
           "example": true,
           "is_object": false
@@ -1392,7 +1392,7 @@
           "example": false,
           "is_object": false
         },
-        "used_colision": {
+        "used_collision": {
           "type": "bool",
           "example": true,
           "is_object": false
@@ -1797,7 +1797,7 @@
         "Weapon"
       ],
       "init_parameters": {
-        "experation_time": {
+        "expiration_time": {
           "type": "Any",
           "required": false,
           "default": 1000
@@ -1813,7 +1813,7 @@
         "kwargs"
       ],
       "optional_attributes": [
-        "experation_time"
+        "expiration_time"
       ],
       "error": "Weapon.__init__() missing 2 required positional arguments: 'offset_x' and 'offset_y'"
     }

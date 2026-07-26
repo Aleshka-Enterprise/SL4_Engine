@@ -1,10 +1,9 @@
-from random import randint
-from typing import TYPE_CHECKING, Literal, Tuple
+from typing import TYPE_CHECKING, Literal
 
 from game.core.components.audio import AudioMixin
-from game.core.components.phisics.collision.collision_mixin import CollisionMixin
-from game.core.components.phisics.collision.collision_types import CollisionResponseTypes
-from game.core.components.phisics.gravity import GravityMixin
+from game.core.components.physics.collision.collision_mixin import CollisionMixin
+from game.core.components.physics.collision.collision_types import CollisionResponseTypes
+from game.core.components.physics.gravity import GravityMixin
 from game.core.components.utils.timer import TimerMixin
 from game.core.storage import storage
 from game.models.items.item import Item
@@ -63,10 +62,10 @@ class Weapon(Item, AudioMixin, CollisionMixin, TimerMixin, GravityMixin):
 
     @entity.setter
     def entity(self, value):
-        self.used_colision = not bool(value)
+        self.used_collision = not bool(value)
         self._entity = value
 
-    def chenge_weapon_status(self, value):
+    def change_weapon_status(self, value):
         self.weapon_is_ready = value
 
     def can_atack(self) -> bool:
@@ -76,9 +75,9 @@ class Weapon(Item, AudioMixin, CollisionMixin, TimerMixin, GravityMixin):
         if self.can_atack():
             self.play_sound("shoot")
             self.add_timer(
-                lambda: self.chenge_weapon_status(True), seconds=self.cooling_down, loop=False
+                lambda: self.change_weapon_status(True), seconds=self.cooling_down, loop=False
             )
-            self.chenge_weapon_status(False)
+            self.change_weapon_status(False)
 
     def update_before_render(self, dt):
         if self.entity and hasattr(self.entity, "direction"):

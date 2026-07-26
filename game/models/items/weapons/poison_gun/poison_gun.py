@@ -5,9 +5,9 @@ from game.models.shoot.poison.poison import Poison
 
 
 class PoisonGun(Weapon):
-    def __init__(self, experation_time=1000, **kwargs):
+    def __init__(self, expiration_time=1000, **kwargs):
         super().__init__(**kwargs)
-        self.experation_time = experation_time
+        self.expiration_time = expiration_time
 
     def attack(self) -> bool:
         if self.can_atack():
@@ -19,7 +19,7 @@ class PoisonGun(Weapon):
                 width=40,
                 damage=self.damage,
                 initializer=self.entity,
-                experation_time=3,
+                expiration_time=3,
                 color="#006400",
                 speed=1500,
             )

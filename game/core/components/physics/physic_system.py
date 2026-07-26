@@ -1,16 +1,16 @@
 from typing import TYPE_CHECKING, List, Optional
 
 import pygame
-from game.core.components.phisics.collision.collision_types import CollisionResponseTypes
+from game.core.components.physics.collision.collision_types import CollisionResponseTypes
 from game.core.storage import storage
 from game.core.components.base.base_system import BaseSystem
 
 if TYPE_CHECKING:
-    from game.core.components.phisics.collision.collision_mixin import CollisionMixin
-    from game.core.components.phisics.gravity.gravity_mixin import GravityMixin
+    from game.core.components.physics.collision.collision_mixin import CollisionMixin
+    from game.core.components.physics.gravity.gravity_mixin import GravityMixin
 
 
-class PhisicSystem(BaseSystem):
+class PhysicSystem(BaseSystem):
     _visible_gravity_objects: List[GravityMixin] = []
     _visible_collision_objects: List[CollisionMixin] = []
     _visible_object_list: List[GravityMixin | GravityMixin] = []
@@ -40,7 +40,7 @@ class PhisicSystem(BaseSystem):
 
         for collision_object in cls._visible_collision_objects:
             if (
-                collision_object.used_colision
+                collision_object.used_collision
                 and collision_object not in ignore_list
                 and rect.colliderect(collision_object.rect)
                 and (not collisionTypes or collision_object.collision_response in collisionTypes)
@@ -75,7 +75,7 @@ class PhisicSystem(BaseSystem):
                 obj.y = landing_platform.rect.top - obj.height
                 obj.is_on_ground = True
                 obj.vel_y = 0
-                obj.on_lend(landing_platform)
+                obj.on_land(landing_platform)
                 landing_platform.on_landed(obj)
             else:
                 obj.is_on_ground = False

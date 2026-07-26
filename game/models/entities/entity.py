@@ -2,9 +2,9 @@ from typing import TYPE_CHECKING
 
 from game.core.components.audio import AudioMixin
 from game.core.components.gameplay.health import HealthMixin
-from game.core.components.phisics.collision.collision_mixin import CollisionMixin
-from game.core.components.phisics.collision.collision_types import CollisionResponseTypes
-from game.core.components.phisics.gravity import GravityMixin
+from game.core.components.physics.collision.collision_mixin import CollisionMixin
+from game.core.components.physics.collision.collision_types import CollisionResponseTypes
+from game.core.components.physics.gravity import GravityMixin
 from game.core.components.render import AnimationMixin
 
 if TYPE_CHECKING:

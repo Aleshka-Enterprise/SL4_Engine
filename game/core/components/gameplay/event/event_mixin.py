@@ -18,7 +18,7 @@ class EventMixin(BaseMixin):
 
     def toggle_stop_game(self, dt=None) -> None:
         """Переключатель статуса игры (Пауза/Плей)"""
-        EventsSystem.toggle_freez()
+        EventsSystem.landtoggle_freeze()
 
     @event_listener.setter
     def event_listener(self, value):
