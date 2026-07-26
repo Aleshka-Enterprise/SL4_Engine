@@ -1,8 +1,8 @@
 from game.core.components.physics.collision.collision_mixin import CollisionMixin
-from game.models.envirements.envirement import Envirement
+from game.models.enviroments.enviroment import Enviroment
 
 
-class Ground(Envirement, CollisionMixin):
+class Ground(Enviroment, CollisionMixin):
     """Простой класс земли"""
 
     def __init__(self, z_index=1, **kwargs):

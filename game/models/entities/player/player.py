@@ -7,7 +7,8 @@ from game.core.components.physics.move.move_mixin import MoveMixin
 from game.core.components.utils.timer.timer_mixin import TimerMixin
 from game.core.storage import storage
 from game.models.entities.entity import Entity
-from game.settings import KEYS
+from game.models.ui.status_bar import StatusBar
+from game.settings import DISPLAY, KEYS
 from game.utils.types import Event, EventState
 from reaktiv import Computed, Signal
 
@@ -39,6 +40,30 @@ class Player(Entity, JumpMixin, EventMixin, MoveMixin, TimerMixin, InteractiveMi
         storage.player = self
 
         self.add_timer(self.regenerate_energy, loop=True, seconds=0.1)
+
+        # HP
+        StatusBar(
+            target=self,
+            current_attr="hp",
+            max_value=self.max_hp,
+            color="#e74c3c",
+            x=DISPLAY.WIDTH - 220,
+            y=20,
+            width=200,
+            height=16,
+        )
+
+        # Energy
+        StatusBar(
+            target=self,
+            current_attr="energy",
+            max_value=self.max_energy,
+            color="#00FF00",
+            x=DISPLAY.WIDTH - 220,
+            y=44,
+            width=200,
+            height=14,
+        )
 
     def regenerate_energy(self):
         if self.energy() < self.max_energy:

@@ -2,7 +2,7 @@ from typing import List, Literal, Tuple
 
 from game.core.components.base.base_mixin import BaseMixin
 from game.core.components.render.render_system import RenderSystem
-from game.core.components.render.render_types import RenderComand, RenderType
+from game.core.components.render.render_types import RenderCommand, RenderType
 from pygame import Rect
 
 
@@ -192,7 +192,7 @@ class RenderMixin(BaseMixin):
         self._render_rect_dirty = True
         self.invalidate_scaled_cache()
 
-    def prepare_to_render(self, camera) -> List[RenderComand]:
+    def prepare_to_render(self, camera) -> List[RenderCommand]:
         """Подготовка данных к рендерингу"""
         if self.position == "window":
             screen_pos = (self.x, self.y)
@@ -203,7 +203,7 @@ class RenderMixin(BaseMixin):
             self.width + self._padding_left + self._padding_right,
             self.height + self._padding_top + self._padding_bottom,
         )
-        return [RenderComand(type=RenderType.RECT, data={"color": self.color, "rect": rect})]
+        return [RenderCommand(type=RenderType.RECT, data={"color": self.color, "rect": rect})]
 
     def invalidate_scaled_cache(self):
         pass

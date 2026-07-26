@@ -11,8 +11,8 @@ class Plane(Entity, JumpMixin, EventMixin):
         super().__init__(**kwargs)
         self._init_audio_mixin()
 
-        self.jump_force = -300
-        self.gravity = 400
+        self.gravity_scale = 0.2
+        self.jump_height = 140
         self._is_alive = True
         self.on_died = on_died
         self.collision_response = CollisionResponseTypes.IGNORE

@@ -21,6 +21,7 @@
           "__class__": "Shotgun",
           "__id__": 2919279658048,
           "attributes": {
+              "gravity_scale": 1,
               "offset_x": -15,
               "offset_y": 15,
               "width": 25,

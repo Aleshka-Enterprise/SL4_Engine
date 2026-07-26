@@ -4,7 +4,7 @@ from enum import Enum
 from typing import Tuple
 
 from game.core.components.render import RenderMixin
-from game.core.components.render.render_types import RenderComand, RenderType
+from game.core.components.render.render_types import RenderCommand, RenderType
 
 
 class ParticleFadeType(Enum):
@@ -178,7 +178,7 @@ class Particle(RenderMixin):
 
             screen_pos = camera.apply((p["x"], p["y"]))
             commands.append(
-                RenderComand(
+                RenderCommand(
                     type=RenderType.CIRCLE,
                     data={"color": color, "center": screen_pos, "radius": radius},
                 )

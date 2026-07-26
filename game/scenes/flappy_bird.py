@@ -5,8 +5,8 @@ from game.core.components.gameplay.event.event_mixin import EventMixin
 from game.core.components.system_manager import SystemManager
 from game.core.components.utils.timer.timer_mixin import TimerMixin
 from game.models.entities.plane.plane import Plane
-from game.models.envirements.building.building import Building
-from game.models.envirements.ground.ground import Ground
+from game.models.enviroments.building.building import Building
+from game.models.enviroments.ground.ground import Ground
 from game.models.system_objects.background.background import BackgroundLayer
 from game.models.text.counter.counter import Counter
 from game.settings import DISPLAY, KEYS

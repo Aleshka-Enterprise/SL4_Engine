@@ -20,7 +20,6 @@ class Weapon(Item, AudioMixin, CollisionMixin, TimerMixin, GravityMixin):
         entity: Entity | None = None,
         cooling_down: int = 0.5,
         delete_after_death: bool = False,
-        gravity: float = 1000,
         damage: float = 1,
         **kwargs,
     ):
@@ -35,7 +34,6 @@ class Weapon(Item, AudioMixin, CollisionMixin, TimerMixin, GravityMixin):
         self.cooling_down = cooling_down
         self.delete_after_death = delete_after_death
         self.vel_y = 0
-        self.gravity = gravity
         self.weapon_is_ready = True
         self.damage = damage
         self.collision_response = CollisionResponseTypes.PUSH
@@ -68,11 +66,11 @@ class Weapon(Item, AudioMixin, CollisionMixin, TimerMixin, GravityMixin):
     def change_weapon_status(self, value):
         self.weapon_is_ready = value
 
-    def can_atack(self) -> bool:
+    def can_attack(self) -> bool:
         return self.weapon_is_ready
 
     def attack(self) -> None:
-        if self.can_atack():
+        if self.can_attack():
             self.play_sound("shoot")
             self.add_timer(
                 lambda: self.change_weapon_status(True), seconds=self.cooling_down, loop=False

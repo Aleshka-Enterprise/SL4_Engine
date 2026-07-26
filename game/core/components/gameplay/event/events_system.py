@@ -40,7 +40,7 @@ class EventsSystem(BaseSystem):
         cls._key_up_events = cls._get_events(EventState.KEY_UP)
 
     @classmethod
-    def landtoggle_freeze(cls) -> None:
+    def toggle_freeze(cls) -> None:
         """Переключатель статуса игры (Пауза/Плей)"""
         cls.is_frozen = not cls.is_frozen
         cls._refresh_event_lists()

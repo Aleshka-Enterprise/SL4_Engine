@@ -3,7 +3,7 @@ from typing import Optional, Tuple
 
 import pygame
 from game.core.components.render.render_mixin import RenderMixin
-from game.core.components.render.render_types import RenderComand, RenderType
+from game.core.components.render.render_types import RenderCommand, RenderType
 
 
 class TextMixin(RenderMixin):
@@ -141,7 +141,7 @@ class TextMixin(RenderMixin):
         text_rect.topleft = screen_pos
 
         return [
-            RenderComand(
+            RenderCommand(
                 type=RenderType.TEXT, data={"surface": self._rendered_surface, "rect": text_rect}
             )
         ]

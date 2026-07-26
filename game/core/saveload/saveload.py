@@ -7,7 +7,7 @@ from game.core.storage import storage
 from game.models.entities.enemy.zombie.zombie import Zombie
 from game.models.entities.entity import Entity
 from game.models.entities.player.player import Player
-from game.models.envirements.ground.ground import Ground
+from game.models.enviroments.ground.ground import Ground
 from game.models.items.weapons.poison_gun.poison_gun import PoisonGun
 from game.models.items.weapons.shotgun.shotgun import Shotgun
 from game.models.items.weapons.weapon import Weapon

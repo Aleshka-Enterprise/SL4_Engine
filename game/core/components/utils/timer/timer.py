@@ -1,11 +1,11 @@
-from pyclbr import Function
+from typing import Callable
 
 
 class Timer:
     def __init__(
         self,
         time: int,
-        callback: Function,
+        callback: Callable,
         loop: bool = False,
         persistent: bool = False,
         **kwargs,

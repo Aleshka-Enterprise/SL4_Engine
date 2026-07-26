@@ -4,7 +4,7 @@ from typing import Dict, List, Optional, Tuple
 
 import pygame
 from game.core.components.render.render_mixin import RenderMixin
-from game.core.components.render.render_types import RenderComand, RenderType
+from game.core.components.render.render_types import RenderCommand, RenderType
 
 
 class AnimationMixin(RenderMixin):
@@ -170,7 +170,7 @@ class AnimationMixin(RenderMixin):
             center_y = screen_pos[1] + self.render_height / 2.0
             rect = scaled_frame.get_rect(center=(center_x, center_y))
 
-            res = RenderComand(type=RenderType.IMAGE, data={"surface": scaled_frame, "rect": rect})
+            res = RenderCommand(type=RenderType.IMAGE, data={"surface": scaled_frame, "rect": rect})
             return [res]
 
         return super().prepare_to_render(camera)

@@ -10,7 +10,7 @@ class PoisonGun(Weapon):
         self.expiration_time = expiration_time
 
     def attack(self) -> bool:
-        if self.can_atack():
+        if self.can_attack():
             Poison(
                 x=self.x + (-50 if self.direction == "left" else self.width),
                 y=self.y + random.randint(-10, 10),

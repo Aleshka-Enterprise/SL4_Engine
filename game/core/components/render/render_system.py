@@ -3,7 +3,7 @@ from game.core.components.base.base_system import BaseSystem
 from game.core.components.gameplay.event import EventsSystem
 from game.core.components.physics.physic_system import PhysicSystem
 from game.core.components.render.debug_render import DebugRender
-from game.core.components.render.render_types import RenderComand, RenderType
+from game.core.components.render.render_types import RenderCommand, RenderType
 from game.core.storage import storage
 from game.settings import DEBUG, DISPLAY, WINDOW_CAPTION
 
@@ -11,7 +11,7 @@ from game.settings import DEBUG, DISPLAY, WINDOW_CAPTION
 class RenderSystem(BaseSystem):
     pygame.font.init()
 
-    _debug_render = DebugRender()
+    _debug_render = DebugRender
 
     _window: pygame.Surface | None = None
     _sorted_cache = []  # кэш отсортированных объектов
@@ -75,21 +75,21 @@ class RenderSystem(BaseSystem):
                 continue
             if not element._ignore_render_check and not element.rect.colliderect(viewport):
                 continue
-            data_list: list[RenderComand] = element.prepare_to_render(camera)
+            data_list: list[RenderCommand] = element.prepare_to_render(camera)
 
-            for comand in data_list:
-                if comand.type == RenderType.RECT:
-                    pygame.draw.rect(cls._window, **comand.data)
-                elif comand.type == RenderType.CIRCLE:
-                    pygame.draw.circle(cls._window, **comand.data)
-                elif comand.type == RenderType.IMAGE or comand.type == RenderType.TEXT:
-                    surface, rect = comand.data["surface"], comand.data["rect"]
+            for command in data_list:
+                if command.type == RenderType.RECT:
+                    pygame.draw.rect(cls._window, **command.data)
+                elif command.type == RenderType.CIRCLE:
+                    pygame.draw.circle(cls._window, **command.data)
+                elif command.type == RenderType.IMAGE or command.type == RenderType.TEXT:
+                    surface, rect = command.data["surface"], command.data["rect"]
                     cls._window.blit(surface, rect.topleft)
                 elif DEBUG:
-                    print(f"Unknown render type: {comand.type}")
+                    print(f"Unknown render type: {comamnd.type}")
 
         if DEBUG:
-            cls._debug_render.render(cls._window)
+            cls._debug_render().render(cls._window)
 
         pygame.display.flip()
 

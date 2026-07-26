@@ -15,14 +15,15 @@ def run() -> None:
     pygame.mixer.init(frequency=44100, size=-16, channels=2, buffer=512)
     SystemManager.init()
 
+    # FlappyBird()
+    load_level("game/levels/test_level.json")
+
     clock = pygame.time.Clock()
     storage.clock = clock
 
     if not storage.camera:
         storage.camera = Camera(screen_width=DISPLAY.WIDTH, screen_height=DISPLAY.HEIGHT)
         storage.camera.target = storage.player
-
-    FlappyBird()
 
     while GAME_STATE.IS_RUNNING:
         dt = clock.tick(FPS) / 1000.0

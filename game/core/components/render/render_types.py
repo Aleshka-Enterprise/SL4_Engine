@@ -8,7 +8,7 @@ class RenderType(Enum):
     IMAGE = "image"
 
 
-class RenderComand:
+class RenderCommand:
     __slot__ = ("type", "data", "z_index")
 
     def __init__(self, type: RenderType = RenderType.RECT, data: dict = None, z_index: int = 0):

@@ -3,32 +3,23 @@ from game.core.components.physics.physic_system import PhysicSystem
 
 
 class GravityMixin(BaseMixin):
-    def __init__(self, vel_y: int = 900, gravity: int = 1800, **kwargs):
+    GRAVITY = 1800.0
+
+    def __init__(self, gravity_scale: float = 1.0, **kwargs):
         super().__init__(**kwargs)
 
-        self._vel_y = vel_y
-        self._gravity = gravity
+        self.vel_y = 0.0
         self.is_on_ground = False
         self.has_gravity = True
+        self.gravity_scale = gravity_scale
 
         if self.auto_register:
             PhysicSystem.register(self)
 
     @property
-    def vel_y(self):
-        return self._vel_y
-
-    @vel_y.setter
-    def vel_y(self, value):
-        self._vel_y = value
-
-    @property
-    def gravity(self):
-        return self._gravity
-
-    @gravity.setter
-    def gravity(self, value):
-        self._gravity = value
+    def gravity(self) -> float:
+        """Итоговая гравитация объекта = глобальная × вес"""
+        return self.GRAVITY * self.gravity_scale
 
     def on_land(self, platform: BaseMixin) -> None:
         """Слушатель события: объект приземлился"""

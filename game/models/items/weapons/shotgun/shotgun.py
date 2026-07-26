@@ -10,7 +10,7 @@ class Shotgun(Weapon):
         self.number_of_bullets = number_of_bullets
 
     def attack(self) -> None:
-        if self.can_atack():
+        if self.can_attack():
             for _ in range(self.number_of_bullets):
                 Shoot(
                     x=self.x + (0 if self.direction == "left" else self.width),

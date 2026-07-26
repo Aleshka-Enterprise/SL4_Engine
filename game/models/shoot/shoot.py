@@ -2,14 +2,13 @@ from typing import Literal, Optional
 
 from game.core.components.physics.collision.collision_mixin import CollisionMixin
 from game.core.components.physics.collision.collision_types import CollisionResponseTypes
-from game.core.components.physics.gravity import GravityMixin
 from game.core.components.physics.move import MoveMixin
 from game.core.components.render import RenderMixin
 from game.core.components.render.particle import ParticleMixin
 from game.models.entities.entity import Entity
 
 
-class Shoot(RenderMixin, GravityMixin, ParticleMixin, MoveMixin, CollisionMixin):
+class Shoot(RenderMixin, ParticleMixin, MoveMixin, CollisionMixin):
     def __init__(
         self,
         direction: Literal["left", "right"],
@@ -27,8 +26,6 @@ class Shoot(RenderMixin, GravityMixin, ParticleMixin, MoveMixin, CollisionMixin)
         self.speed = speed
         self.initializer = initializer
         self._hit_entity: Optional[Entity] = None
-        self.gravity = 0
-        self.vel_y = 0
         self.destroy_on_render_exit = True
         self.collision_response = CollisionResponseTypes.IGNORE
         self.collision_ignore_list = collision_ignore_list or []

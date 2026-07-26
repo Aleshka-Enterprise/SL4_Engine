@@ -2,10 +2,10 @@ import random
 
 from game.core.components.physics.collision.collision_mixin import CollisionMixin
 from game.core.components.physics.move.move_mixin import MoveMixin
-from game.models.envirements.envirement import Envirement
+from game.models.enviroments.enviroment import Enviroment
 
 
-class Building(Envirement, MoveMixin, CollisionMixin):
+class Building(Enviroment, MoveMixin, CollisionMixin):
     is_movement_enabled = True
 
     def __init__(self, transparent: bool = False, **kwargs):

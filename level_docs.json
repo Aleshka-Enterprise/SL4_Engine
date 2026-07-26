@@ -1065,7 +1065,7 @@
     "Ground": {
       "description": "Простой класс земли",
       "parent": [
-        "Envirement",
+        "Enviroment",
         "CollisionMixin"
       ],
       "init_parameters": {
@@ -1218,7 +1218,7 @@
         },
         "sprites_root": {
           "type": "str",
-          "example": "C:\\projects\\SL4_Engine\\game\\models\\envirements\\ground\\sprites",
+          "example": "C:\\projects\\SL4_Engine\\game\\models\\enviroments\\ground\\sprites",
           "is_object": false
         },
         "animations_config": {
