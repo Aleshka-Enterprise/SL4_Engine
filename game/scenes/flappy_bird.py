@@ -14,7 +14,9 @@ from game.utils.types import Event, EventState
 
 
 class FlappyBird(TimerMixin, AudioMixin, EventMixin):
-    def __init__(self):
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+
         self.play_sound("soundtrack", loops=-1)
         BackgroundLayer(
             x=0, y=0, height=DISPLAY.HEIGHT, width=DISPLAY.WIDTH, state="startscreen", z_index=9999

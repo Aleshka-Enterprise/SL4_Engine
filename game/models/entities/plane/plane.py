@@ -11,8 +11,8 @@ class Plane(Entity, JumpMixin, EventMixin):
         super().__init__(**kwargs)
         self._init_audio_mixin()
 
-        self.jump_force = -600
-        self.gravity = 1500
+        self.jump_force = -300
+        self.gravity = 400
         self._is_alive = True
         self.on_died = on_died
         self.collision_response = CollisionResponseTypes.IGNORE
@@ -48,9 +48,9 @@ class Plane(Entity, JumpMixin, EventMixin):
     def can_move(self, new_x, new_y):
         return False
 
-    def on_collision(self, obj) -> None:
+    def on_touched(self, obj):
         self.is_alive = False
-        return super().on_collision(obj)
+        return super().on_touched(obj)
 
     def update_before_render(self, dt):
         if self.is_alive and self.is_on_ground:

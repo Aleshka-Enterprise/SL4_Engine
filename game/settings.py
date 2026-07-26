@@ -19,6 +19,6 @@ class KEYS:
     USE_DEBUG_RENDER = (pygame.K_F3,)
 
 
-DEBUG = True
+DEBUG = False
 FPS = 144
 WINDOW_CAPTION = "Flappy Fly"

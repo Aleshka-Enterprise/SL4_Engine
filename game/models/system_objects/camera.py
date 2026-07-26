@@ -115,12 +115,11 @@ class Camera:
             self.viewport.y = target_y
 
     def update(self, dt: float):
-        if not self.target:
-            return
+        if self.target:
+            self._update_look_ahead(dt)
+            target_x, target_y = self._calculate_target_position()
+            self._apply_smoothing(dt, target_x, target_y)
 
-        self._update_look_ahead(dt)
-        target_x, target_y = self._calculate_target_position()
-        self._apply_smoothing(dt, target_x, target_y)
         self._update_render_zone()
 
     def apply(self, pos) -> Tuple[float, float]:
