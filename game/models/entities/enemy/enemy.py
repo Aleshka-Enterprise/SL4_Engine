@@ -30,6 +30,8 @@ class Enemy(Entity, ParticleMixin, TimerMixin, MoveMixin):
 
     @target_is_detected.setter
     def target_is_detected(self, value):
+        if self.is_dead:
+            value = False
         if value and self.weapon and self._target_is_detected != value:
             self.attack_timer = self.add_timer(
                 self.weapon.attack,
@@ -43,14 +45,17 @@ class Enemy(Entity, ParticleMixin, TimerMixin, MoveMixin):
         self._target_is_detected = value
 
     def on_died(self):
-        if self.attack_timer:
-            self.attack_timer.delete_timer()
+        self.target_is_detected = False
+
         return super().on_died()
 
     def take_damage(self, damage):
+        if self.is_dead:
+            return
+
         if not self.target_is_detected:
-            # Добавляем реакцию на обнаружение цели
             self.add_timer(lambda: setattr(self, "target_is_detected", True), 0.1)
+
         return super().take_damage(damage)
 
     def can_move(self, new_x, new_y):
@@ -65,9 +70,11 @@ class Enemy(Entity, ParticleMixin, TimerMixin, MoveMixin):
             or (self.x > self.target.x and self.direction == "right")
         ):
             return False
+        
         return not any(
             obstacle.rect.clipline(self.rect.center, self.target.rect.center)
-            for obstacle in storage.grounds
+            for obstacle in self.get_visible_collision_objects()
+            if obstacle != self and obstacle != self.target
         )
 
     def patrol(self, dt):
@@ -85,6 +92,8 @@ class Enemy(Entity, ParticleMixin, TimerMixin, MoveMixin):
             self.target_is_detected = True
 
     def update_before_render(self, dt):
+        if self.is_corpse:
+            return super().update_before_render(dt)
         if not self.target_is_detected or not self.target:
             self.patrol(dt)
         if self.target_is_detected:

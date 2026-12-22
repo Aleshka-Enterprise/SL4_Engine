@@ -23,6 +23,7 @@ class Weapon(Item, AudioMixin, CollisionMixin, TimerMixin, GravityMixin):
         damage: float = 1,
         **kwargs,
     ):
+        kwargs.setdefault("mass", 0.5)
         super().__init__(**kwargs)
 
         self._init_audio_mixin()

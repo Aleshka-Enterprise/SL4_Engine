@@ -144,7 +144,6 @@ def create_objects_from_json(json_data: Dict[str, Any]) -> None:
     for entity_data in json_data.get("entities", []):
         create_object(entity_data)
 
-    # Обрабатываем все земли
     for ground_data in json_data.get("grounds", []):
         create_object(ground_data)
 

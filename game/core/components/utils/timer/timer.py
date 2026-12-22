@@ -34,6 +34,8 @@ class Timer:
 
     def update(self, dt=1.0) -> bool:
         """Обновление таймера. Возвращает bool - жив ли таймер"""
+        if not self.is_active:
+            return False
         if self.is_frozen:
             return True
 

@@ -190,6 +190,7 @@ class AnimationMixin(RenderMixin):
             self._width = value
             self.invalidate_scaled_cache()
             self._render_rect_dirty = True
+            self.on_size_changed()
 
     @property
     def height(self):
@@ -201,3 +202,4 @@ class AnimationMixin(RenderMixin):
             self._height = value
             self.invalidate_scaled_cache()
             self._render_rect_dirty = True
+            self.on_size_changed()

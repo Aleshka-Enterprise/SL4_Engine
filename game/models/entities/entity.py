@@ -1,6 +1,7 @@
 from typing import TYPE_CHECKING
 
 from game.core.components.audio import AudioMixin
+from game.core.components.gameplay.corpse import CorpseMixin
 from game.core.components.gameplay.health import HealthMixin
 from game.core.components.physics.collision.collision_mixin import CollisionMixin
 from game.core.components.physics.collision.collision_types import CollisionResponseTypes
@@ -12,6 +13,7 @@ if TYPE_CHECKING:
 
 
 class Entity(
+    CorpseMixin,
     AnimationMixin,
     HealthMixin,
     AudioMixin,
@@ -35,12 +37,14 @@ class Entity(
         self.z_index = z_index
 
     def on_died(self) -> None:
-        """Срабатывает при смерти сущности"""
         if self.weapon:
             self.weapon.destroy()
-        self.destroy()
+            self.weapon = None
+        if self.destroy_after_dead:
+            self.destroy()
+        else:
+            self.enable_corpse_mode()
         return super().on_died()
-
 
     def drop_weapon(self, dt=None):
         if self.weapon:

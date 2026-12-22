@@ -7,6 +7,7 @@ class Zombie(Enemy, JumpMixin):
         super().__init__(**kwargs)
 
         self.fraction = "zombie"
+        self.destroy_after_dead = False
 
     def on_died(self):
         res = super().on_died()

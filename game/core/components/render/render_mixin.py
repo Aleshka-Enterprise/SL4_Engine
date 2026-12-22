@@ -1,5 +1,6 @@
 from typing import List, Literal, Tuple
 
+import pygame
 from game.core.components.base.base_mixin import BaseMixin
 from game.core.components.render.render_system import RenderSystem
 from game.core.components.render.render_types import RenderCommand, RenderType
@@ -203,6 +204,17 @@ class RenderMixin(BaseMixin):
             self.width + self._padding_left + self._padding_right,
             self.height + self._padding_top + self._padding_bottom,
         )
+        if self._rotation:
+            surface = pygame.Surface((rect.width, rect.height), pygame.SRCALPHA)
+            surface.fill(self.color)
+            rotated = pygame.transform.rotate(surface, self._rotation)
+            return [
+                RenderCommand(
+                    type=RenderType.IMAGE,
+                    data={"surface": rotated, "rect": rotated.get_rect(center=rect.center)},
+                )
+            ]
+
         return [RenderCommand(type=RenderType.RECT, data={"color": self.color, "rect": rect})]
 
     def invalidate_scaled_cache(self):

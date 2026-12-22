@@ -13,6 +13,7 @@ class HealthMixin(BaseMixin):
         super().__init__(**kwargs)
         self._hp = hp
         self._max_hp = maximum or hp
+        self._is_dead = False
         self.invulnerable = invulnerable
         self.destroy_after_dead = destroy_after_dead
 
@@ -26,8 +27,13 @@ class HealthMixin(BaseMixin):
             self._hp = self.max_hp
         else:
             self._hp = min(value, self.max_hp)
-            if self.hp <= 0:
+            if self._hp <= 0 and not self._is_dead:
+                self._is_dead = True
                 self.died()
+
+    @property
+    def is_dead(self) -> bool:
+        return self._is_dead
 
     @property
     def max_hp(self) -> int:

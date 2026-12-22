@@ -46,7 +46,10 @@ class Shoot(RenderMixin, ParticleMixin, MoveMixin, CollisionMixin):
             self.add_blood_particles(self.x, self.y, intensity=13)
 
     def damage_entity(self, entity: Entity) -> None:
-        entity.take_damage(self.damage)
+        if entity.is_dead:
+            entity.apply_hit_impulse(self.direction, self.damage)
+        else:
+            entity.take_damage(self.damage)
         self.render_particle("entity")
         self.hit_entity = entity
 

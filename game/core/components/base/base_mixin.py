@@ -51,6 +51,7 @@ class BaseMixin:
     def width(self, value):
         self._width = value
         self.__rect_is_dirty = True
+        self.on_size_changed()
 
     @property
     def height(self):
@@ -60,6 +61,7 @@ class BaseMixin:
     def height(self, value):
         self._height = value
         self.__rect_is_dirty = True
+        self.on_size_changed()
 
     @property
     def rect(self) -> Rect:
@@ -70,6 +72,10 @@ class BaseMixin:
             self._rect.height = self.height
             self.__rect_is_dirty = False
         return self._rect
+
+    def on_size_changed(self) -> None:
+        """Хук: размер объекта (width/height) изменился"""
+        pass
 
     def destroy(self):
         """Уничтожение объекта"""

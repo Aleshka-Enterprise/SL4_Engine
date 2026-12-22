@@ -1,7 +1,7 @@
 import pygame
 from game.core.components.base.base_system import BaseSystem
 from game.core.components.gameplay.event import EventsSystem
-from game.core.components.physics.physic_system import PhysicSystem
+from game.core.components.physics.pymunk import PymunkSystem
 from game.core.components.render.debug_render import DebugRender
 from game.core.components.render.render_types import RenderCommand, RenderType
 from game.core.storage import storage
@@ -61,7 +61,7 @@ class RenderSystem(BaseSystem):
             storage.render_objects_list = new_render_objects_list
             cls.invalidate_cache()
 
-            PhysicSystem.update_visible_objects(storage.render_objects_list)
+            PymunkSystem.update_visible_objects(storage.render_objects_list)
 
     @classmethod
     def render(cls, camera) -> None:
@@ -86,7 +86,7 @@ class RenderSystem(BaseSystem):
                     surface, rect = command.data["surface"], command.data["rect"]
                     cls._window.blit(surface, rect.topleft)
                 elif DEBUG:
-                    print(f"Unknown render type: {comamnd.type}")
+                    print(f"Unknown render type: {command.type}")
 
         if DEBUG:
             cls._debug_render().render(cls._window)
@@ -111,7 +111,7 @@ class RenderSystem(BaseSystem):
 
     @classmethod
     def update_before_render(cls, dt):
-        for obj in storage.render_objects_list:
+        for obj in list(storage.render_objects_list):
             obj.update_before_render(dt)
 
     @classmethod

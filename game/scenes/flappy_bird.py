@@ -24,6 +24,7 @@ class FlappyBird(TimerMixin, AudioMixin, EventMixin):
         self.event_listener = [
             Event(KEYS.JUMP, EventState.KEY_DOWN, lambda dt: self.restart_scene()),
         ]
+        self.record = 0
 
     def run(self) -> None:
         self.player = Plane(width=190, height=100, y=200, x=200, on_died=self.on_plane_dead)
@@ -71,6 +72,10 @@ class FlappyBird(TimerMixin, AudioMixin, EventMixin):
     def on_building_passed(self):
         self.counter.score += 1
         self.play_sound("point")
+
+        if self.counter.score > self.record:
+            self.counter.text_color = "yellow"
+            self.record = self.counter.score
 
     def restart_scene(self, dt=None):
         SystemManager.destroy_all()

@@ -1,6 +1,7 @@
 import random
 
 from game.core.components.physics.collision.collision_mixin import CollisionMixin
+from game.core.components.physics.collision.collision_types import CollisionResponseTypes
 from game.core.components.physics.move.move_mixin import MoveMixin
 from game.models.enviroments.enviroment import Enviroment
 
@@ -13,6 +14,7 @@ class Building(Enviroment, MoveMixin, CollisionMixin):
 
         self.transparent = transparent
         self.is_passed = False
+        self.collision_response = CollisionResponseTypes.IGNORE
 
         self.play_animation("type_1", mode="freeze")
 
